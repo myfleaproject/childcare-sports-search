@@ -1,4 +1,4 @@
-from __future__ import annotations
+total_pages = math.ceil(total / 10) if total else int(page_limit)from __future__ import annotations
 
 import io
 import math
@@ -87,7 +87,7 @@ def collect_centers(code: str, page_limit: int, progress, status):
         if not first:
             return [], [{"단계": "목록", "오류": "공식 목록이 표시되지 않았습니다. 사이트 연결 또는 페이지 구조를 확인해 주세요."}]
         total_pages = math.ceil(total / 10) if total else int(page_limit)
-        pages_to_read = min(int(page_limit), max(1, total_pages))
+        pages_to_read = int(page_limit)
         for page_no in range(1, pages_to_read + 1):
             if page_no > 1:
                 selector = f"a[title='{page_no} 페이지']"
